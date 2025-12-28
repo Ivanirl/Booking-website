@@ -1,6 +1,6 @@
-import React, { useState, useEffect } from "react";
-import DatePicker from "react-datepicker";
-import "react-datepicker/dist/react-datepicker.css";
+import React, { useState, useEffect, lazy, Suspense } from "react";
+// Lazy-load DatePicker to avoid loading its JS/CSS on initial page load
+const DatePicker = lazy(() => import("react-datepicker"));
 import axios from "axios";
 
 const API_BASE_URL =
@@ -15,11 +15,13 @@ const BookingForm = () => {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitMessage, setSubmitMessage] = useState("");
   const [bookedDates, setBookedDates] = useState([]);
+  const [bookedDatesLoading, setBookedDatesLoading] = useState(true);
   const [showSuccess, setShowSuccess] = useState(false);
 
-  // Fetch booked dates
+  // Fetch booked dates from MongoDB
   useEffect(() => {
     const fetchBookedDates = async () => {
+      setBookedDatesLoading(true);
       try {
         const response = await axios.get(`${API_BASE_URL}/api/bookings/dates`, {
           headers: { "Content-Type": "application/json" },
@@ -32,6 +34,14 @@ const BookingForm = () => {
       } catch (error) {
         console.error("Error fetching booked dates:", error.message);
         setSubmitMessage("Could not load booked dates.");
+      } finally {
+        // Load DatePicker CSS when we're about to show the calendar
+        try {
+          await import("react-datepicker/dist/react-datepicker.css");
+        } catch (err) {
+          console.warn("Failed to load datepicker CSS:", err);
+        }
+        setBookedDatesLoading(false);
       }
     };
 
@@ -48,7 +58,7 @@ const BookingForm = () => {
   const handleSubmit = async (e) => {
     e.preventDefault();
     setIsSubmitting(true);
-    setSubmitMessage(""); // clear old
+    setSubmitMessage("");
 
     if (!date) {
       setSubmitMessage("Please select a date");
@@ -73,7 +83,7 @@ const BookingForm = () => {
     };
 
     try {
-      // 1️⃣ Save booking
+      // 1️⃣ Save booking to MongoDB
       const bookingRes = await axios.post(
         `${API_BASE_URL}/api/bookings`,
         bookingData,
@@ -87,7 +97,7 @@ const BookingForm = () => {
       // Update booked dates locally
       setBookedDates((prev) => [...prev, date]);
 
-      // 2️⃣ Send email
+      // 2️⃣ Send email notification
       const emailRes = await axios.post(
         `${API_BASE_URL}/api/send-email`,
         {
@@ -122,7 +132,8 @@ const BookingForm = () => {
       }, 5000);
     } catch (error) {
       console.error("Booking failed:", error.message);
-      setSubmitMessage(`Failed to submit booking: ${error.message}`);
+      const errorMsg = error.response?.data?.error || error.message;
+      setSubmitMessage(`Failed to submit booking: ${errorMsg}`);
     } finally {
       setIsSubmitting(false);
     }
@@ -168,22 +179,26 @@ const BookingForm = () => {
         </div>
 
         <div className="form-group" id="last">
-          {" "}
           {submitMessage && !showSuccess && (
             <div className="error-message">{submitMessage}</div>
           )}
           <label htmlFor="date">Appointment Date</label>
-          <DatePicker
-            id="date"
-            selected={date}
-            onChange={(date) => setDate(date)}
-            minDate={new Date()}
-            filterDate={filterBookedDates}
-            placeholderText="Select a date"
-            dateFormat="MMMM d, yyyy"
-            required
-            inline
-          />
+          {bookedDatesLoading ? (
+            <div className="date-placeholder">Loading calendar...</div>
+          ) : (
+            <Suspense fallback={<div className="date-placeholder">Loading calendar...</div>}>
+              <DatePicker
+                id="date"
+                selected={date}
+                onChange={(date) => setDate(date)}
+                minDate={new Date()}
+                filterDate={filterBookedDates}
+                placeholderText="Select a date"
+                dateFormat="MMMM d, yyyy"
+                required
+              />
+            </Suspense>
+          )}
         </div>
 
         <div className="form-group">
@@ -204,4 +219,4 @@ const BookingForm = () => {
   );
 };
 
-export default BookingForm;
+export default React.memo(BookingForm);

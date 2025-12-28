@@ -1,6 +1,5 @@
 import first from "../Resources/Head.JPG";
 import { motion } from "framer-motion";
-import BookingForm from "./BookingForm";
 
 
 

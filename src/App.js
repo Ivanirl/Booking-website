@@ -3,6 +3,7 @@ import {
   Route,
   useLocation,
 } from "react-router-dom";
+import { useEffect } from "react";
 
 import { AnimatePresence } from "framer-motion";
 import DefaultLayout from "./components_oriflame/Layout";
@@ -13,6 +14,17 @@ import LandingPage from "./pages/LandingPage";
 
 function App() {
   const location = useLocation()
+
+  // Scroll to top on route change to ensure each page opens at the top
+  useEffect(() => {
+    try {
+      window.scrollTo({ top: 0, left: 0 });
+    } catch (err) {
+      // fallback for older browsers
+      document.documentElement.scrollTop = 0;
+      document.body.scrollTop = 0;
+    }
+  }, [location.pathname]);
 
   return (
     <DefaultLayout>
