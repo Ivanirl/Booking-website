@@ -29,7 +29,7 @@ app.post("/api/bookings", (req, res) => {
 
   // Check if date already booked
   const dateTaken = bookings.some(
-    (b) => new Date(b.date).toDateString() === new Date(date).toDateString()
+    (b) => new Date(b.date).toDateString() === new Date(date).toDateString(),
   );
   if (dateTaken) {
     return res.status(409).json({ error: "Date already booked" });
@@ -57,7 +57,6 @@ app.post("/api/send-email", (req, res) => {
   res.json({ success: true, message: "Email sent successfully (simulated)" });
 });
 
-// Start server
 app.listen(PORT, () => {
-  console.log(`🚀 Server running on http://localhost:${PORT}`);
+  console.log(`Server running on http://localhost:${PORT}`);
 });

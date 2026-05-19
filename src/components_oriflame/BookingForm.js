@@ -50,7 +50,7 @@ const BookingForm = () => {
 
   const isDateBooked = (date) =>
     bookedDates.some(
-      (bookedDate) => bookedDate.toDateString() === date.toDateString()
+      (bookedDate) => bookedDate.toDateString() === date.toDateString(),
     );
 
   const filterBookedDates = (date) => !isDateBooked(date);
@@ -68,7 +68,7 @@ const BookingForm = () => {
 
     if (isDateBooked(date)) {
       setSubmitMessage(
-        "This date is already booked. Please select another date."
+        "This date is already booked. Please select another date.",
       );
       setIsSubmitting(false);
       return;
@@ -87,7 +87,7 @@ const BookingForm = () => {
       const bookingRes = await axios.post(
         `${API_BASE_URL}/api/bookings`,
         bookingData,
-        { headers: { "Content-Type": "application/json" } }
+        { headers: { "Content-Type": "application/json" } },
       );
 
       if (bookingRes.status !== 201 && bookingRes.status !== 200) {
@@ -110,7 +110,7 @@ const BookingForm = () => {
           Date: ${date.toDateString()}
           Message: ${message}`,
         },
-        { headers: { "Content-Type": "application/json" } }
+        { headers: { "Content-Type": "application/json" } },
       );
 
       if (emailRes.status !== 200) {
@@ -186,7 +186,11 @@ const BookingForm = () => {
           {bookedDatesLoading ? (
             <div className="date-placeholder">Loading calendar...</div>
           ) : (
-            <Suspense fallback={<div className="date-placeholder">Loading calendar...</div>}>
+            <Suspense
+              fallback={
+                <div className="date-placeholder">Loading calendar...</div>
+              }
+            >
               <DatePicker
                 id="date"
                 selected={date}

@@ -2,10 +2,27 @@ import React, { useRef, useState, useEffect, lazy, Suspense } from "react";
 import Display from "../components_oriflame/Display";
 import NavBar from "../components_oriflame/navbar";
 import { motion } from "framer-motion";
+import backgroundImage from "../Resources/Jor-DSC00689-Edit.jpg";
 
-const LazyBookingForm = lazy(() => import("../components_oriflame/BookingForm"));
+const LazyBookingForm = lazy(
+  () => import("../components_oriflame/BookingForm"),
+);
 
-export default function Filler() {
+export default function BookingPage() {
+  const [imageLoaded, setImageLoaded] = useState(false);
+
+  useEffect(() => {
+    // Preload the background image
+    const img = new Image();
+    img.src = backgroundImage;
+    img.onload = () => setImageLoaded(true);
+
+    // If already cached, set immediately
+    if (img.complete) {
+      setImageLoaded(true);
+    }
+  }, []);
+
   return (
     <div>
       <NavBar />
@@ -16,7 +33,14 @@ export default function Filler() {
           transition={{ duration: 0.7, ease: [0.6, -0.05, 0.01, 0.99] }}
           className="oho"
         >
-          <div className="picTower">
+          <div
+            className="picTower"
+            style={{
+              backgroundColor: "#8d9ba8",
+              backgroundImage: imageLoaded ? `url(${backgroundImage})` : "none",
+              transition: "background-image 0.3s ease",
+            }}
+          >
             <div className="textBox">
               <h1>Book a call</h1>
               <span>
@@ -49,7 +73,7 @@ function BookingFormLoader() {
           }
         });
       },
-      { rootMargin: "200px" }
+      { rootMargin: "200px" },
     );
     obs.observe(ref.current);
     return () => obs.disconnect();
@@ -58,11 +82,33 @@ function BookingFormLoader() {
   return (
     <div ref={ref} style={{ minHeight: 120 }}>
       {visible ? (
-        <Suspense fallback={<div className="date-placeholder">Loading booking form...</div>}>
+        <Suspense
+          fallback={
+            <div
+              style={{
+                padding: "3em 2em",
+                textAlign: "center",
+                color: "#666",
+                fontSize: "1.1em",
+              }}
+            >
+              Loading booking form...
+            </div>
+          }
+        >
           <LazyBookingForm />
         </Suspense>
       ) : (
-        <div className="date-placeholder">Loading booking form...</div>
+        <div
+          style={{
+            padding: "3em 2em",
+            textAlign: "center",
+            color: "#666",
+            fontSize: "1.1em",
+          }}
+        >
+          Loading booking form...
+        </div>
       )}
     </div>
   );

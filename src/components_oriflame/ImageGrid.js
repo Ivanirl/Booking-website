@@ -1,67 +1,22 @@
-import { useEffect, useRef, useState } from "react";
+import { useState } from "react";
 import { motion } from "framer-motion";
 import useInView from "../hooks/useInView";
 import head from "../Resources/Jor-DSC00689-Edit.jpg";
 
 export default function ImageGrid() {
-  const [images] = useState([
-    { id: 1, src: head, alt: "Gallery image" },
-    { id: 2, src: head, alt: "Gallery image" },
-    { id: 3, src: head, alt: "Gallery image" },
-    { id: 4, src: head, alt: "Gallery image" },
-    { id: 5, src: head, alt: "Gallery image" },
-    { id: 6, src: head, alt: "Gallery image" },
-    { id: 7, src: head, alt: "Gallery image" },
-    { id: 8, src: head, alt: "Gallery image" },
-  ]);
+  const images = [
+    { id: 1, src: head, alt: "Gallery image 1" },
+    { id: 2, src: head, alt: "Gallery image 2" },
+    { id: 3, src: head, alt: "Gallery image 3" },
+    { id: 4, src: head, alt: "Gallery image 4" },
+    { id: 5, src: head, alt: "Gallery image 5" },
+    { id: 6, src: head, alt: "Gallery image 6" },
+    { id: 7, src: head, alt: "Gallery image 7" },
+    { id: 8, src: head, alt: "Gallery image 8" },
+  ];
 
-  const imageRefs = useRef({});
-  const [loadedImages, setLoadedImages] = useState(new Set());
-
-  // Optional: only animate when section enters view
   const [sectionRef, inView] = useInView({ threshold: 0.1 });
 
-  /* ===========================
-     Lazy Image IntersectionObserver
-     =========================== */
-  useEffect(() => {
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (!entry.isIntersecting) return;
-
-          const img = entry.target;
-          const src = img.dataset.src;
-          const id = img.dataset.id;
-
-          if (!src) return;
-
-          img.src = src;
-          img.decoding = "async";
-
-          img.onload = () => {
-            setLoadedImages((prev) => new Set(prev).add(id));
-          };
-
-          observer.unobserve(img);
-        });
-      },
-      {
-        rootMargin: "150px",
-        threshold: 0.01,
-      }
-    );
-
-    Object.values(imageRefs.current).forEach((img) => {
-      if (img) observer.observe(img);
-    });
-
-    return () => observer.disconnect();
-  }, []);
-
-  /* ===========================
-     Animations
-     =========================== */
   const containerVariants = {
     hidden: { opacity: 0 },
     visible: {
@@ -71,7 +26,7 @@ export default function ImageGrid() {
   };
 
   const itemVariants = {
-    hidden: { opacity: 0, scale: 0.95 },
+    hidden: { opacity: 0, scale: 0.96 },
     visible: {
       opacity: 1,
       scale: 1,
@@ -82,34 +37,33 @@ export default function ImageGrid() {
   const floatingImages = images.slice(0, 2);
   const remainingImages = images.slice(2);
 
-  const placeholder =
-    "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='18'%3E%3Crect width='100%25' height='100%25' fill='%23e6e6e6'/%3E%3C/svg%3E";
+  const ImageItem = ({ image, floating }) => {
+    const [loaded, setLoaded] = useState(false);
 
-  const ImageItem = ({ image, floating }) => (
-    <motion.div
-      className={floating ? "floating-image-item" : "image-grid-item"}
-      variants={itemVariants}
-    >
-      <div className="image-placeholder">
-        <img
-          ref={(el) => {
-            if (el) imageRefs.current[image.id] = el;
-          }}
-          src={placeholder}
-          data-src={image.src}
-          data-id={image.id}
-          alt={image.alt}
-          className={`lazy-image ${
-            loadedImages.has(String(image.id)) ? "loaded" : ""
-          }`}
-        />
-      </div>
-    </motion.div>
-  );
+    return (
+      <motion.div
+        className={floating ? "floating-image-item" : "image-grid-item"}
+        variants={itemVariants}
+      >
+        <div className="image-placeholder">
+          <img
+            src={image.src}
+            alt={image.alt}
+            loading="lazy"
+            className={`lazy-image ${loaded ? 'loaded' : ''}`}
+            style={{ 
+              opacity: loaded ? 1 : 0
+            }}
+            onLoad={() => setLoaded(true)}
+          />
+        </div>
+      </motion.div>
+    );
+  };
 
   return (
     <>
-      {/* Floating Images */}
+      {/* Floating images */}
       <div ref={sectionRef} className="floating-images-container">
         <motion.div
           initial="hidden"
@@ -117,13 +71,13 @@ export default function ImageGrid() {
           variants={containerVariants}
           className="floating-grid"
         >
-          {floatingImages.map((image) => (
-            <ImageItem key={image.id} image={image} floating />
+          {floatingImages.map((img) => (
+            <ImageItem key={img.id} image={img} floating />
           ))}
         </motion.div>
       </div>
 
-      {/* Grid Images */}
+      {/* Main grid */}
       <section className="wnsection image-grid-section">
         <motion.div
           initial="hidden"
@@ -131,8 +85,8 @@ export default function ImageGrid() {
           variants={containerVariants}
           className="image-grid-container"
         >
-          {remainingImages.map((image) => (
-            <ImageItem key={image.id} image={image} />
+          {remainingImages.map((img) => (
+            <ImageItem key={img.id} image={img} />
           ))}
         </motion.div>
       </section>

@@ -101,12 +101,13 @@ export default function () {
             </div>            
           </div>
         </section> */}
-        <div className="split-with-grid-wrapper">
+        {/* <div className="split-with-grid-wrapper">
           <ImageGrid />
-          <section className=" wnsection split">
-            <Split />
-          </section>
-        </div>
+ 
+        </div> */}
+        <section className=" wnsection split">
+          <Split />
+        </section>
         {/* <section className="wnsection Bb Be">
           <div className="header">
             <img alt="central" src={beauty} />

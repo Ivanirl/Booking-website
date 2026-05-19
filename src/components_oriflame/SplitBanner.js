@@ -4,9 +4,9 @@ import split from "../Resources/Jor-DSC00689-Edit.jpg";
 export default function Split() {
   const navigate = useNavigate();
 
-  const move= ()=>{
-    navigate("./filler")
-  }
+  const move = () => {
+    navigate("./Bookings");
+  };
 
   return (
     <div className="BigSplit">
@@ -16,7 +16,9 @@ export default function Split() {
         <h1>
           Creating Digital stories<span>One Frame At A Time</span>
         </h1>
-        <button onClick={move} className="themebutton1">BOOK A CALL</button>
+        <button onClick={move} className="themebutton1">
+          BOOK A CALL
+        </button>
       </div>
     </div>
   );

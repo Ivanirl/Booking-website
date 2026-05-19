@@ -1,40 +1,46 @@
-import {
-  Routes,
-  Route,
-  useLocation,
-} from "react-router-dom";
+import { Routes, Route, useLocation } from "react-router-dom";
 import { useEffect } from "react";
 
-import { AnimatePresence } from "framer-motion";
 import DefaultLayout from "./components_oriflame/Layout";
 
-import Filler from "./pages/filler";
+import BookingPage from "./pages/BookingPage";
 import Filler2 from "./pages/filler2";
 import LandingPage from "./pages/LandingPage";
 
 function App() {
-  const location = useLocation()
+  const location = useLocation();
 
-  // Scroll to top on route change to ensure each page opens at the top
+  // Disable scroll restoration
   useEffect(() => {
-    try {
-      window.scrollTo({ top: 0, left: 0 });
-    } catch (err) {
-      // fallback for older browsers
-      document.documentElement.scrollTop = 0;
-      document.body.scrollTop = 0;
+    if ("scrollRestoration" in window.history) {
+      window.history.scrollRestoration = "manual";
     }
+  }, []);
+
+  // Scroll to top on route change AND on initial mount
+  useEffect(() => {
+    // Immediate scroll
+    window.scrollTo(0, 0);
+
+    // Also set both html and body scroll positions
+    document.documentElement.scrollTop = 0;
+    document.body.scrollTop = 0;
+
+    // Force scroll after a small delay (for animations)
+    const timeoutId = setTimeout(() => {
+      window.scrollTo(0, 0);
+    }, 0);
+
+    return () => clearTimeout(timeoutId);
   }, [location.pathname]);
 
   return (
     <DefaultLayout>
-      <AnimatePresence mode="wait">
       <Routes location={location} key={location.pathname}>
         <Route path="/" element={<LandingPage />}></Route>
-        <Route path="/filler" element={<Filler />}></Route>
+        <Route path="/Bookings" element={<BookingPage />}></Route>
         <Route path="/filler2" element={<Filler2 />}></Route>
       </Routes>
-      </AnimatePresence>
     </DefaultLayout>
   );
 }

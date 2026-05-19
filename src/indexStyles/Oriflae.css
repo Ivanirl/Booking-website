@@ -114,7 +114,6 @@ a {
   border-radius: 10px;
   cursor: pointer;
   transition: ease-in-out 0.2s;
-  font-size: 1em;
 }
 .Nav .olodo:hover {
   color: rgb(255, 255, 255);
@@ -123,6 +122,9 @@ a {
 .Nav .olodo:active {
   color: rgb(32, 32, 32);
   background: none;
+}
+.Nav .olodo {
+  font-size: 1em;
 }
 .Nav .container {
   display: flex;
@@ -249,10 +251,6 @@ a {
   border-radius: 10px;
   cursor: pointer;
   transition: ease-in-out 0.2s;
-  font-weight: lighter;
-  border: none;
-  transition: linear 0.2s;
-  opacity: 0.7;
 }
 #scrollo .container .getstarted .getStarted:hover {
   opacity: 1;
@@ -263,6 +261,12 @@ a {
   opacity: 1;
   color: white;
   background: none;
+}
+#scrollo .container .getstarted .getStarted {
+  font-weight: lighter;
+  border: none;
+  transition: linear 0.2s;
+  opacity: 0.7;
 }
 #scrollo .container .getstarted .getStarted:hover {
   opacity: 1;
@@ -389,7 +393,6 @@ button {
   border-radius: 10px;
   cursor: pointer;
   transition: ease-in-out 0.2s;
-  scale: 1;
 }
 .BigCaro button:hover {
   opacity: 0.7;
@@ -400,6 +403,9 @@ button {
   opacity: 1;
   color: rgb(32, 32, 32);
   background: none;
+}
+.BigCaro button {
+  scale: 1;
 }
 .BigCaro .rootbeer {
   position: absolute;
@@ -488,7 +494,8 @@ button {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .reveal, .reveal.in-view {
+  .reveal,
+  .reveal.in-view {
     transition: none !important;
     transform: none !important;
     opacity: 1 !important;
@@ -617,9 +624,6 @@ button {
   border-radius: 10px;
   cursor: pointer;
   transition: ease-in-out 0.2s;
-  position: absolute;
-  top: 2em;
-  right: 4em;
 }
 .wnsection .header button:hover {
   opacity: 1;
@@ -630,6 +634,11 @@ button {
   opacity: 1;
   color: white;
   background: none;
+}
+.wnsection .header button {
+  position: absolute;
+  top: 2em;
+  right: 4em;
 }
 .wnsection .showcase {
   display: flex;
@@ -661,11 +670,6 @@ button {
   border-radius: 10px;
   cursor: pointer;
   transition: ease-in-out 0.2s;
-  color: rgb(136, 136, 136);
-  background: rgb(236, 236, 236);
-  position: absolute;
-  left: 35%;
-  bottom: 8%;
 }
 .wnsection .showcase .imgCont button:hover {
   opacity: 0.7;
@@ -676,6 +680,13 @@ button {
   opacity: 1;
   color: rgb(32, 32, 32);
   background: none;
+}
+.wnsection .showcase .imgCont button {
+  color: rgb(136, 136, 136);
+  background: rgb(236, 236, 236);
+  position: absolute;
+  left: 35%;
+  bottom: 8%;
 }
 .wnsection .showcase .imgCont button:hover {
   box-shadow: 2px 2px 12px #c7c7c7;
@@ -703,9 +714,6 @@ button {
   border-radius: 10px;
   cursor: pointer;
   transition: ease-in-out 0.2s;
-  position: absolute;
-  top: 2em;
-  left: 5em;
 }
 .horsy .header button:hover {
   opacity: 1;
@@ -716,6 +724,11 @@ button {
   opacity: 1;
   color: white;
   background: none;
+}
+.horsy .header button {
+  position: absolute;
+  top: 2em;
+  left: 5em;
 }
 .horsy .bgcircle {
   position: absolute;
@@ -757,11 +770,6 @@ button {
   border-radius: 10px;
   cursor: pointer;
   transition: ease-in-out 0.2s;
-  color: rgb(136, 136, 136);
-  background: rgb(236, 236, 236);
-  position: absolute;
-  left: 25%;
-  bottom: 8%;
 }
 .horsy .showcase .imgCont button:hover {
   opacity: 0.7;
@@ -772,6 +780,13 @@ button {
   opacity: 1;
   color: rgb(32, 32, 32);
   background: none;
+}
+.horsy .showcase .imgCont button {
+  color: rgb(136, 136, 136);
+  background: rgb(236, 236, 236);
+  position: absolute;
+  left: 25%;
+  bottom: 8%;
 }
 .horsy .showcase .imgCont button:hover {
   box-shadow: 2px 2px 12px #c7c7c7;
@@ -1202,7 +1217,7 @@ button {
   scale: 0.8;
   width: 30em;
   margin: 0 auto;
-  margin-top: 6em;
+  margin-top: 0;
   padding: 3em 2em;
   background-color: #f9f9f9;
   border-radius: 8px;
@@ -1511,6 +1526,26 @@ button {
 }
 .image-grid-section .image-grid-item .image-placeholder:hover img {
   transform: scale(1.05);
+}
+
+.image-placeholder {
+  aspect-ratio: 4/3;
+  overflow: hidden;
+}
+
+.lazy-image {
+  width: 100%;
+  height: 100%;
+  -o-object-fit: cover;
+     object-fit: cover;
+  transition: filter 0.6s ease, transform 0.6s ease, opacity 0.6s ease;
+  opacity: 0;
+  filter: blur(0);
+  transform: scale(1);
+}
+
+.lazy-image.loaded {
+  opacity: 1;
 }
 
 @media only screen and (max-width: 530px) {

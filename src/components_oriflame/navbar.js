@@ -9,7 +9,6 @@ function NavBar() {
   const [scrollStage, setScrollStage] = useState(0);
   const [menuha, setMenuha] = useState(false);
 
-
   useEffect(() => {
     const onScroll = () => {
       const scrollY = window.scrollY;
@@ -39,10 +38,10 @@ function NavBar() {
         scrollStage === 0
           ? ""
           : scrollStage === 1
-          ? "scrollo"
-          : scrollStage === 2
-          ? ""
-          : "empty"
+            ? "scrollo"
+            : scrollStage === 2
+              ? ""
+              : "empty"
       }
     >
       <div className="container">
@@ -54,7 +53,7 @@ function NavBar() {
           </div>
 
           <Link
-            to="/filler"
+            to="/Bookings"
             onClick={() => {
               if (window.screenX < 531) {
                 onUpdateActiveLink("/filler");
